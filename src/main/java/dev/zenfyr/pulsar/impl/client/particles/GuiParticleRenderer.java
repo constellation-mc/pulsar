@@ -2,6 +2,8 @@ package dev.zenfyr.pulsar.impl.client.particles;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
+import java.util.Optional;
+import java.util.OptionalDouble;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.render.pip.PictureInPictureRenderer;
 import net.minecraft.client.renderer.*;
@@ -42,10 +44,22 @@ public class GuiParticleRenderer extends PictureInPictureRenderer<GuiParticleRen
 
     var collector = new SubmitNodeStorage();
     renderState.state().submit(collector, this.cameraRenderState);
+    var mainTarget = minecraft.gameRenderer.mainRenderTarget();
 
     try {
       RENDERING.set(true);
-      featureRenderDispatcher.renderAllFeatures(collector);
+      try (var frame = featureRenderDispatcher.prepareFrame(collector);
+          var renderPass = RenderSystem.getDevice()
+              .createCommandEncoder()
+              .createRenderPass(
+                  () -> "PULSAR GUI Particles",
+                  mainTarget.getColorTextureView(),
+                  Optional.empty(),
+                  mainTarget.hasDepth() ? mainTarget.getDepthTextureView() : null,
+                  OptionalDouble.empty())) {
+        RenderSystem.bindDefaultUniforms(renderPass);
+        FeatureRenderDispatcher.renderAllFeatures(renderPass, frame);
+      }
     } finally {
       RENDERING.remove();
     }

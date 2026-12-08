@@ -9,9 +9,9 @@
     "resources.ResourceManagerHelperImplMixin"
   ],
   "client": [
-    "client.events.MinecraftMixin",
     "client.creativetab.CreativeModeInventoryScreenMixin",
     "client.creativetab.CreativeModeTabMixin",
+    "client.events.MinecraftMixin",
     "client.particles.GameRendererMixin",
     "client.particles.GuiMixin",
     "client.particles.GuiRendererMixin",

@@ -18,7 +18,7 @@ import net.minecraft.world.level.LevelSettings;
 import net.minecraft.world.level.WorldDataConfiguration;
 import net.minecraft.world.level.levelgen.WorldOptions;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
-import org.lwjgl.glfw.GLFW;
+import org.lwjgl.sdl.SDLVideo;
 import org.slf4j.Logger;
 import org.spongepowered.asm.mixin.MixinEnvironment;
 
@@ -84,7 +84,7 @@ public class PulsarTestmodClient implements ClientModInitializer {
         log.info("Started client test.");
         ClientTestContext context = new ClientTestContext(client);
         context.waitForLevelTicks(200);
-        GLFW.glfwShowWindow(client.getWindow().handle());
+        SDLVideo.SDL_ShowWindow(client.getWindow().handle());
 
         FabricLoader.getInstance()
             .getEntrypoints("pulsar:client_test", Object.class)
