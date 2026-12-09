@@ -203,11 +203,14 @@ publishMods {
         projectId = "1391698"
         accessToken = providers.environmentVariable("CURSEFORGE_TOKEN")
         minecraftVersions.add("${minecraft_version}")
+        client = true
+        server = true
     }
     modrinth {
         projectId = "FABvZJ1v"
         accessToken = providers.environmentVariable("MODRINTH_TOKEN")
         minecraftVersions.add("${minecraft_version}")
+        environment = CLIENT_OR_SERVER
     }
     github {
         repository = "constellation-mc/pulsar"
