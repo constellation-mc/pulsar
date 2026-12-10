@@ -68,7 +68,9 @@ public class LootContextBuilder {
 
   public static LootContext command(
       Level level, BuilderFunction function, @Nullable Identifier sequenceKey) {
-    return build(function.apply(create(level)).build(LootContextParamSets.COMMAND), sequenceKey);
+    return build(
+        function.apply(create(level)).build(LootContextParamSets.COMMAND_COMPUTE_DEFAULT),
+        sequenceKey);
   }
 
   public static LootContext entity(Level level, BuilderFunction function) {

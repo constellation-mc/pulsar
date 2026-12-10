@@ -1,6 +1,6 @@
 [libraries]
 fabric-loader = { group = "net.fabricmc", name = "fabric-loader", version = "0.20.1" }
-fabric-api = { group = "net.fabricmc.fabric-api", name = "fabric-api", version = "0.169.0+26.3" }
+fabric-api = { group = "net.fabricmc.fabric-api", name = "fabric-api", version = "0.169.2+26.4" }
 
 junit-bom = { module = "org.junit:junit-bom", version = "5.11.4" }
 junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }

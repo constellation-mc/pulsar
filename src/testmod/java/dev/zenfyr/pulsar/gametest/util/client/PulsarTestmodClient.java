@@ -8,10 +8,10 @@ import java.util.regex.Pattern;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.CrashReport;
-import net.minecraft.SharedConstants;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.util.FileUtil;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.LevelSettings;
@@ -45,8 +45,7 @@ public class PulsarTestmodClient implements ClientModInitializer {
                 .getVersion()
                 .getFriendlyString();
 
-        for (char c : SharedConstants.ILLEGAL_FILE_CHARACTERS)
-          levelName = levelName.replace(c, '_');
+        for (char c : FileUtil.ILLEGAL_FILE_CHARACTERS) levelName = levelName.replace(c, '_');
         levelName = levelName.replaceAll("[./\"]", "_");
         if (RESERVED_WINDOWS_NAMES.matcher(levelName).matches()) levelName = "_" + levelName + "_";
 

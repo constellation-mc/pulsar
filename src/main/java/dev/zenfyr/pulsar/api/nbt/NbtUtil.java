@@ -6,7 +6,6 @@ import lombok.experimental.UtilityClass;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.NbtOps;
-import net.minecraft.util.Mth;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.ValueInput;
@@ -178,7 +177,7 @@ public class NbtUtil {
   public static int getInt(CompoundTag tag, String name, int min, int max) {
     if (tag == null || !tag.contains(name)) return min;
     int i = tag.getIntOr(name, min);
-    return Mth.clamp(i, min, max);
+    return Math.clamp(i, min, max);
   }
 
   @Deprecated
@@ -186,7 +185,7 @@ public class NbtUtil {
   public static float getFloat(CompoundTag tag, String name, float min, float max) {
     if (tag == null || !tag.contains(name)) return min;
     float i = tag.getFloatOr(name, min);
-    return Mth.clamp(i, min, max);
+    return Math.clamp(i, min, max);
   }
 
   @Deprecated
@@ -194,7 +193,7 @@ public class NbtUtil {
   public static double getDouble(CompoundTag tag, String name, double min, double max) {
     if (tag == null || !tag.contains(name)) return min;
     double i = tag.getDoubleOr(name, min);
-    return Mth.clamp(i, min, max);
+    return Math.clamp(i, min, max);
   }
 
   @Deprecated
@@ -202,6 +201,6 @@ public class NbtUtil {
   public static float getByte(CompoundTag tag, String name, byte min, byte max) {
     if (tag == null || !tag.contains(name)) return min;
     byte i = tag.getByteOr(name, min);
-    return Mth.clamp(i, min, max);
+    return Math.clamp(i, min, max);
   }
 }

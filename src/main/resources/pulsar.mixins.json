@@ -11,6 +11,7 @@
   "client": [
     "client.creativetab.CreativeModeInventoryScreenMixin",
     "client.creativetab.CreativeModeTabMixin",
+    "client.creativetab.ItemTabButtonMixin",
     "client.events.MinecraftMixin",
     "client.particles.GameRendererMixin",
     "client.particles.GuiMixin",

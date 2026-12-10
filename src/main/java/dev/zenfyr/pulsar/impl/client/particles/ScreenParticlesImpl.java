@@ -46,12 +46,9 @@ public class ScreenParticlesImpl implements ScreenParticles {
   public void extractRenderState(GuiGraphicsExtractor graphics) {
     if (this.particles.isEmpty()) return;
 
-    int i = (int) (this.client.mouseHandler.xpos()
-        * (double) this.client.getWindow().getGuiScaledWidth()
-        / (double) this.client.getWindow().getScreenWidth());
-    int j = (int) (this.client.mouseHandler.ypos()
-        * (double) this.client.getWindow().getGuiScaledHeight()
-        / (double) this.client.getWindow().getScreenHeight());
+    var window = this.client.getWindow();
+    int i = (int) this.client.mouseHandler.getScaledXPos(window);
+    int j = (int) this.client.mouseHandler.getScaledYPos(window);
 
     for (AbstractScreenParticle particle : this.particles) {
       particle.extractParticleRenderState(

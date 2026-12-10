@@ -44,8 +44,6 @@ public class FakeLevelImpl extends ClientLevel {
       int serverChunkRadius,
       int serverSimulationDistance,
       LevelExtractor levelExtractor,
-      boolean isDebug,
-      long biomeZoomSeed,
       int seaLevel) {
     super(
         connection,
@@ -55,8 +53,6 @@ public class FakeLevelImpl extends ClientLevel {
         serverChunkRadius,
         serverSimulationDistance,
         levelExtractor,
-        isDebug,
-        biomeZoomSeed,
         seaLevel);
   }
 

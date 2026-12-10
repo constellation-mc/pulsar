@@ -2,8 +2,7 @@ package dev.zenfyr.pulsar.impl.client.particles;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
-import java.util.Optional;
-import java.util.OptionalDouble;
+import com.mojang.renderpearl.api.textures.GpuTextureView;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.render.pip.PictureInPictureRenderer;
 import net.minecraft.client.renderer.*;
@@ -53,10 +52,11 @@ public class GuiParticleRenderer extends PictureInPictureRenderer<GuiParticleRen
               .createCommandEncoder()
               .createRenderPass(
                   () -> "PULSAR GUI Particles",
+                  RenderPassLayouts.COLOR_DEPTH,
                   mainTarget.getColorTextureView(),
-                  Optional.empty(),
-                  mainTarget.hasDepth() ? mainTarget.getDepthTextureView() : null,
-                  OptionalDouble.empty())) {
+                  mainTarget.hasDepth()
+                      ? new GpuTextureView[] {mainTarget.getDepthTextureView()}
+                      : new GpuTextureView[0])) {
         RenderSystem.bindDefaultUniforms(renderPass);
         FeatureRenderDispatcher.renderAllFeatures(renderPass, frame);
       }
